@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marscon India LLP - Industrial Engineering Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: #ffffff;
+            --secondary-bg: #f8fafc;
+            --accent-bg: #f1f5f9;
+            --purple: #7c3aed;
+            --purple-hover: #6d28d9;
+            --purple-light: #a78bfa;
+            --purple-dark: #5b21b6;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: auto;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 4px 15px rgba(124, 58, 237, 0.3));
+        }
+
+        .logo-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: -10px;
+        }
+
+        /* Desktop Navigation */
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav > a,
+        .nav-dropdown > a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        nav > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--purple);
+            transition: width 0.3s ease;
+        }
+
+        nav > a:hover,
+        nav > a.active,
+        .nav-dropdown > a:hover {
+            color: var(--purple);
+        }
+
+        nav > a:hover::after,
+        nav > a.active::after {
+            width: 100%;
+        }
+
+        /* Dropdown */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -200%;
+            margin-top: 0.5rem;
+            background-color: var(--primary-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            padding: 1.5rem;
+            min-width: 800px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            z-index: 100;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            display: grid;
+        }
+
+        .dropdown-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dropdown-section h4 {
+            color: var(--purple);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dropdown-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-section a:hover {
+            background-color: var(--accent-bg);
+            color: var(--purple);
+            padding-left: 1rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            padding: 1rem 0;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--purple);
+            padding-left: 10px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1764835994645-3faa2c40f708?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZmFjdG9yeSUyMGF1dG9tYXRpb258ZW58MXx8fHwxNzY3MTYyMTk3fDA&ixlib=rb-4.1.0&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background-color: var(--purple);
+            color: white;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: var(--text-primary);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: var(--purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--purple-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--secondary-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(124, 58, 237, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--primary-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.15);
+            border-color: var(--purple);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--purple);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(360deg);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.5);
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .service-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .service-items {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-items li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .service-items li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        /* Industries Section */
+        .industries {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            color: white;
+        }
+
+        .industries .section-header h2,
+        .industries .section-header p {
+            color: white;
+        }
+
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .industry-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .industry-card:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .industry-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .industry-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .industry-card h3 {
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .industry-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 100px 0;
+            background-color: var(--secondary-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--primary-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.15);
+            border-color: var(--purple);
+        }
+
+        .project-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.1);
+        }
+
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--purple);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .project-stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            color: var(--purple);
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Capabilities Section */
+        .capabilities {
+            padding: 100px 0;
+            background-color: var(--primary-bg);
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .capability-card {
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.15);
+            border-color: var(--purple);
+        }
+
+        .capability-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .capability-card:hover .capability-icon {
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .capability-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .capability-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .capability-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .capability-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .capability-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        /* Clients Section */
+        .clients {
+            padding: 100px 0;
+            background-color: var(--secondary-bg);
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .client-card {
+            background-color: var(--primary-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .client-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.15);
+            border-color: var(--purple);
+        }
+
+        .client-logo-container {
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .client-logo {
+            max-width: 120px;
+            max-height: 60px;
+            transition: all 0.3s ease;
+        }
+
+        .client-card:hover .client-logo text {
+            fill: var(--purple-hover);
+        }
+
+        .client-name {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .client-sector {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background-color: var(--primary-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--purple);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .testimonial-role {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--primary-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.15);
+            border-color: var(--purple);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--purple);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.8rem;
+        }
+
+        .contact-card:hover .contact-icon {
+            background-color: var(--purple-hover);
+            transform: scale(1.1);
+        }
+
+        .contact-card h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--secondary-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-form h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            font-size: 1.8rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--purple);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--purple-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 3rem 0 1rem;
+            border-top: 4px solid var(--purple);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--purple-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--purple-light);
+            padding-left: 10px;
+        }
+
+        .footer-logo {
+            width: 100px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dropdown-menu {
+                min-width: 600px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .logo-img {
+                width: 90px;
+            }
+
+            .services-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h2 {
+                font-size: 1.75rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="scrollToSection('home')">
+                    <img src="image.png" alt="Marscon Logo" class="logo-img">
+
+                </div>
+                <nav>
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About Us</a>
+                    <div class="nav-dropdown">
+                        <a href="#services" class="nav-link">
+                            Services <span style="font-size: 0.8em;">▼</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-section">
+                                <h4>Turnkey & Project Services</h4>
+                                <a href="#services">Turnkey Projects</a>
+                                <a href="#services">Relocation of Assembly Lines</a>
+                                <a href="#services">Consultancy & Project Planning</a>
+                                <a href="#services">Installation & Commissioning</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Automation & Controls</h4>
+                                <a href="#services">Industrial Automation Solutions</a>
+                                <a href="#services">Robotics & Manufacturing Automation</a>
+                                <a href="#services">PLC / SCADA / HMI Development</a>
+                                <a href="#services">Electrical Design & Panel Manufacturing</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Design & Product Engineering</h4>
+                                <a href="#services">Product Development</a>
+                                <a href="#services">Product Design</a>
+                                <a href="#services">Mechanical & Design Services</a>
+                                <a href="#services">CAD / 3D Modeling & Drawings</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Fabrication & Build</h4>
+                                <a href="#services">Fabrication (MS & SS)</a>
+                                <a href="#services">Custom Fixtures & Structures</a>
+                                <a href="#services">Platforms, Racks & Special Fabrications</a>
+                            </div>
+                            <div class="dropdown-section">
+                                <h4>Digital Manufacturing</h4>
+                                <a href="#services">Manufacturing Execution System (MES)</a>
+                                <a href="#services">Machine Integration</a>
+                                <a href="#services">Data & Process Monitoring</a>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#industries" class="nav-link">Industries</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#capabilities" class="nav-link">Capabilities</a>
+                    <a href="#clients" class="nav-link">Our Clients</a>
+                    <a href="#contact" class="nav-link">Contact Us</a>
+                </nav>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            </div>
+            <div class="mobile-nav" id="mobile-nav">
+                <a href="#home" onclick="closeMobileMenu()">Home</a>
+                <a href="#about" onclick="closeMobileMenu()">About Us</a>
+                <a href="#services" onclick="closeMobileMenu()">Services</a>
+                <a href="#industries" onclick="closeMobileMenu()">Industries</a>
+                <a href="#projects" onclick="closeMobileMenu()">Projects</a>
+                <a href="#capabilities" onclick="closeMobileMenu()">Capabilities</a>
+                <a href="#clients" onclick="closeMobileMenu()">Our Clients</a>
+                <a href="#contact" onclick="closeMobileMenu()">Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Your Reliable Engineering Partner</div>
+                <h2>Smart Industrial Solutions for Reliable, Efficient Manufacturing</h2>
+                <p>
+                    Marscon India delivers turnkey industrial projects, automation, fabrication, 
+                    and assembly-line solutions that improve productivity, safety, and quality. 
+                    From design and development to installation, commissioning, and long-term 
+                    support — we help manufacturers build smarter factories.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Our Services →</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>About Marscon India LLP</h2>
+                    <p>
+                        Marscon India is an engineering-driven industrial solutions company specializing 
+                        in turnkey projects, automation, fabrication, and assembly-line integration. 
+                        We work closely with manufacturing organizations to design, build, upgrade, and 
+                        optimize production systems that improve efficiency, safety, and reliability.
+                    </p>
+                    <p>
+                        Our capabilities span product development, mechanical and electrical design, 
+                        PLC-SCADA-HMI development, MES implementation, panel manufacturing, and custom 
+                        MS/SS fabrication. With hands-on execution teams and strong technical expertise, 
+                        we deliver complete solutions — from concept and engineering to installation, 
+                        commissioning, and long-term support.
+                    </p>
+                    <p>
+                        Whether it's relocating an assembly line, automating a repetitive process, 
+                        developing a new product, or building a digital factory ecosystem, Marscon India 
+                        provides practical, cost-effective engineering that helps industries perform 
+                        better and grow sustainably.
+                    </p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="about us.png" alt="Industrial Plant">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>
+                    Comprehensive engineering solutions designed to meet the evolving needs 
+                    of modern manufacturing and industrial operations
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1766923733164-8a97caf8c0dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhc3NlbWJseSUyMGxpbmUlMjBtYW51ZmFjdHVyaW5nfGVufDF8fHx8MTc2NzI0MDUwNnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Turnkey Projects" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon">🏭</div>
+                        <h3>Turnkey & Project Services</h3>
+                        <p>Complete end-to-end project execution from planning to commissioning, including assembly line relocation and comprehensive consultancy services.</p>
+                        <ul class="service-items">
+                            <li>Turnkey Projects</li>
+                            <li>Relocation of Assembly Lines</li>
+                            <li>Consultancy & Project Planning</li>
+                            <li>Installation & Commissioning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwcm9ib3RpY3MlMjBhdXRvbWF0aW9ufGVufDF8fHx8MTc2NzI0NjIzNnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Automation" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon">⚙️</div>
+                        <h3>Automation & Controls</h3>
+                        <p>Advanced automation solutions including robotics integration, PLC programming, SCADA systems, and comprehensive electrical panel design and manufacturing.</p>
+                        <ul class="service-items">
+                            <li>Industrial Automation Solutions</li>
+                            <li>Robotics & Manufacturing Automation</li>
+                            <li>PLC / SCADA / HMI Development</li>
+                            <li>Electrical Design & Panel Manufacturing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1747999918007-e3442cabb23a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxDQUQlMjBkZXNpZ24lMjBlbmdpbmVlcmluZ3xlbnwxfHx8fDE3NjcyNDYyMzZ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Design Engineering" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon">📐</div>
+                        <h3>Design & Product Engineering</h3>
+                        <p>Comprehensive product development and design services including mechanical engineering, CAD modeling, 3D visualization, and technical drawings.</p>
+                        <ul class="service-items">
+                            <li>Product Development</li>
+                            <li>Product Design</li>
+                            <li>Mechanical & Design Services</li>
+                            <li>CAD / 3D Modeling & Drawings</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1745448797900-35d08e85e9db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZmFicmljYXRpb24lMjB3ZWxkaW5nfGVufDF8fHx8MTc2NzI0MDUwNnww&ixlib=rb-4.1.0&q=80&w=1080" alt="Fabrication" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon">🔧</div>
+                        <h3>Fabrication & Build</h3>
+                        <p>Expert fabrication services for MS and SS materials, custom fixtures, platforms, racks, and specialized structures tailored to your requirements.</p>
+                        <ul class="service-items">
+                            <li>Fabrication (MS & SS)</li>
+                            <li>Custom Fixtures & Structures</li>
+                            <li>Platforms, Racks & Special Fabrications</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1721937718756-3bfec49f42a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3YXJlaG91c2UlMjBtYXRlcmlhbCUyMGhhbmRsaW5nfGVufDF8fHx8MTc2NzI0MDUwN3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Digital Manufacturing" class="service-image">
+                    <div class="service-content">
+                        <div class="service-icon">💻</div>
+                        <h3>Digital Manufacturing</h3>
+                        <p>Modern digital solutions including MES implementation, machine integration, real-time data monitoring, and process optimization systems.</p>
+                        <ul class="service-items">
+                            <li>Manufacturing Execution System (MES)</li>
+                            <li>Machine Integration</li>
+                            <li>Data & Process Monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="industries" class="industries">
+        <div class="container">
+            <div class="section-header">
+                <h2>Industries We Serve</h2>
+                <p>
+                    We serve diverse industries with tailored engineering solutions that 
+                    address specific operational challenges and requirements
+                </p>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="industry-header">
+                        <div class="industry-icon">🚗</div>
+                        <h3>Automotive Manufacturing</h3>
+                    </div>
+                    <p>Complete automation and assembly line solutions for automotive plants, including welding, painting, and final assembly operations.</p>
+                </div>
+
+                <div class="industry-card">
+                    <div class="industry-header">
+                        <div class="industry-icon">🏗️</div>
+                        <h3>Engineering & Heavy Industry</h3>
+                    </div>
+                    <p>Specialized material handling and fabrication services for heavy equipment manufacturers and industrial machinery production.</p>
+                </div>
+
+                <div class="industry-card">
+                    <div class="industry-header">
+                        <div class="industry-icon">📦</div>
+                        <h3>Warehousing & Logistics</h3>
+                    </div>
+                    <p>Comprehensive conveyor systems, storage solutions, and material tracking for distribution centers and warehouses.</p>
+                </div>
+
+                <div class="industry-card">
+                    <div class="industry-header">
+                        <div class="industry-icon">🏪</div>
+                        <h3>FMCG & Packaging</h3>
+                    </div>
+                    <p>Hygienic material handling systems and packaging automation for fast-moving consumer goods industries.</p>
+                </div>
+
+                <div class="industry-card">
+                    <div class="industry-header">
+                        <div class="industry-icon">⚡</div>
+                        <h3>General Manufacturing</h3>
+                    </div>
+                    <p>Versatile automation and fabrication solutions for diverse manufacturing operations and production facilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>
+                    Explore our successful project implementations across various industries, 
+                    showcasing our expertise in delivering complex engineering solutions
+                </p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1720036236694-d0a231c52563?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhdXRvbWF0aW9uJTIwZmFjdG9yeSUyMHByb2plY3R8ZW58MXx8fHwxNzY3MjQ2MjYyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Assembly Line Automation" class="project-image">
+                        <div class="project-category">Automation Project</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Assembly Line Automation</h3>
+                        <p>Complete automation of automotive assembly line with robotic welding, PLC integration, and real-time monitoring systems. Achieved 40% increase in production efficiency.</p>
+                        
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1766963031218-ef830ce1a017?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZmFicmljYXRpb24lMjBwcm9qZWN0fGVufDF8fHx8MTc2NzI0NjI2M3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Steel Fabrication" class="project-image">
+                        <div class="project-category">Fabrication Project</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Custom Steel Fabrication</h3>
+                        <p>Design and fabrication of custom MS/SS structures, platforms, and material handling racks for a major manufacturing facility. Delivered on-time with zero defects.</p>
+                        
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image-container">
+                        <img src="https://images.unsplash.com/photo-1575305842946-0e807ce6f3fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0dXJua2V5JTIwbWFudWZhY3R1cmluZyUyMHByb2plY3R8ZW58MXx8fHwxNzY3MjQ2MjYzfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Turnkey Plant" class="project-image">
+                        <div class="project-category">Turnkey Project</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Turnkey Plant Setup</h3>
+                        <p>End-to-end turnkey project including design, procurement, installation, and commissioning of complete manufacturing plant with MES integration.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section id="capabilities" class="capabilities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Capabilities</h2>
+                <p>
+                    Advanced facilities and expertise that enable us to deliver comprehensive 
+                    industrial engineering solutions with excellence
+                </p>
+            </div>
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">🔨</div>
+                    <h3>Mechanical Workshop</h3>
+                    <p>State-of-the-art mechanical workshop equipped with modern machinery for precision fabrication and assembly.</p>
+                    <ul class="capability-features">
+                        <li>CNC Machines</li>
+                        <li>Welding Equipment</li>
+                        <li>Precision Tools</li>
+                        <li>Quality Control Lab</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">🤖</div>
+                    <h3>Automation & Controls Lab</h3>
+                    <p>Advanced testing and development facility for automation systems, PLC programming, and control panel assembly.</p>
+                    <ul class="capability-features">
+                        <li>PLC Testing Setup</li>
+                        <li>SCADA Development</li>
+                        <li>Panel Assembly Station</li>
+                        <li>System Integration Lab</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">💡</div>
+                    <h3>Design & Simulation</h3>
+                    <p>Comprehensive design capabilities using latest CAD/CAM software for 3D modeling, simulation, and analysis.</p>
+                    <ul class="capability-features">
+                        <li>3D CAD Modeling</li>
+                        <li>FEA Analysis</li>
+                        <li>Process Simulation</li>
+                        <li>Technical Documentation</li>
+                    </ul>
+                </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">👷</div>
+                    <h3>On-Site Execution Team</h3>
+                    <p>Experienced field engineers and technicians for installation, commissioning, and on-site project management.</p>
+                    <ul class="capability-features">
+                        <li>Installation Services</li>
+                        <li>Commissioning Support</li>
+                        <li>Training Programs</li>
+                        <li>After-Sales Service</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients" class="clients">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Valued Clients</h2>
+                <p>
+                    Trusted by leading manufacturing companies across India for delivering 
+                    excellence in industrial engineering solutions
+                </p>
+            </div>
+            <div class="clients-grid">
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg" alt="Tata Motors Logo">
+    </div>
+    <div class="client-name">Tata Motors</div>
+    <div class="client-sector">Automotive</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="https://www.mahindra.com/sites/default/files/2023-10/key-event-2000_0.webp" alt="Mahindra Logo">
+    </div>
+    <div class="client-name">Mahindra & Mahindra</div>
+    <div class="client-sector">Automotive</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Bajaj_Auto_logo.svg" alt="Bajaj Logo">
+    </div>
+    <div class="client-name">Bajaj Auto</div>
+    <div class="client-sector">Automotive</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="data:image/png;base64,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" alt="Volkswagen Logo">
+    </div>
+    <div class="client-name">Volkswagen India</div>
+    <div class="client-sector">Automotive</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="data:image/jpeg;base64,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" alt="Bharat Forge Logo">
+    </div>
+    <div class="client-name">Bharat Forge</div>
+    <div class="client-sector">Heavy Manufacturing</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Honda.svg/960px-Honda.svg.png?20250619145147" alt="Larsen and Toubro Logo">
+    </div>
+    <div class="client-name">Larsen & Toubro</div>
+    <div class="client-sector">Industrial Equipment</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg" alt="Thermax Logo">
+    </div>
+    <div class="client-name">Thermax</div>
+    <div class="client-sector">Energy & Environment</div>
+  </div>
+
+  <div class="client-card">
+    <div class="client-logo-container">
+      <img class="client-logo" src="data:image/png;base64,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" alt="Kirloskar Logo">
+    </div>
+    <div class="client-name">Kirloskar Brothers</div>
+    <div class="client-sector">Industrial Machinery</div>
+  </div>
+
+ 
+
+</div>
+
+
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "Marscon India LLP has been instrumental in upgrading our assembly 
+                        line automation. Their technical expertise and commitment to quality 
+                        have significantly improved our production efficiency."
+                    </p>
+                    <div class="testimonial-author">Production Manager</div>
+                    <div class="testimonial-role">Leading Automotive Company</div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "Their material handling solutions transformed our warehouse operations. 
+                        The team was professional, delivered on time, and provided excellent 
+                        post-installation support."
+                    </p>
+                    <div class="testimonial-author">Operations Director</div>
+                    <div class="testimonial-role">Manufacturing & Logistics Firm</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>
+                    Get in touch with us to discuss your industrial engineering needs. 
+                    Our team is ready to help you achieve operational excellence.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>+91 20 1234 5678</p>
+                    <p>+91 98765 43210</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>info@marsconindia.com</p>
+                    <p>sales@marsconindia.com</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Address</h3>
+                    <p>Pune, Maharashtra 411001</p>
+                    <p>India</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@company.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" placeholder="Your company">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required rows="5" placeholder="Tell us about your project requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <img src="data:image/png;base64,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" alt="Marscon Logo" class="footer-logo">
+                    <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.8);">
+                        Your trusted partner in industrial engineering solutions, 
+                        delivering excellence since 2014.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#industries">Industries</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li>Turnkey Projects</li>
+                        <li>Automation Support</li>
+                        <li>Fabrication Works</li>
+                        <li>Product Development</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Pune, Maharashtra 411001</li>
+                        <li>India</li>
+                        <li style="margin-top: 1rem;">Phone: +91 20 1234 5678</li>
+                        <li>Email: info@marsconindia.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Marscon India LLP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobile-nav');
+            const btn = document.querySelector('.mobile-menu-btn');
+            mobileNav.classList.toggle('active');
+            btn.textContent = mobileNav.classList.contains('active') ? '✕' : '☰';
+        }
+
+        function closeMobileMenu() {
+            const mobileNav = document.getElementById('mobile-nav');
+            const btn = document.querySelector('.mobile-menu-btn');
+            mobileNav.classList.remove('active');
+            btn.textContent = '☰';
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Active nav link
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', function() {
+            const sections = ['home', 'about', 'services', 'industries', 'projects', 'capabilities', 'clients', 'contact'];
+            const scrollPosition = window.scrollY + 100;
+
+            sections.forEach(sectionId => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    const { offsetTop, offsetHeight } = element;
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+                        if (activeLink && activeLink.classList.contains('nav-link')) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                }
+            });
+        });
+
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your inquiry! We will contact you shortly.');
+            event.target.reset();
+        }
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    closeMobileMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
